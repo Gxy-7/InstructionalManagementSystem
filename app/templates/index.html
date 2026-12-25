@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h5 class="mb-3">工作台</h5>
+
+{% set cards = {
+  'admin': [
+    ('学生管理', '新生录入、信息修改、转学/毕业归档'),
+    ('教职工管理', '教师信息的增删改查'),
+    ('系管理', '院系信息维护'),
+    ('课程管理', '课程信息维护'),
+    ('选课管理', '单个/批量选课与退课'),
+    ('成绩管理', '按课程、按学生录入成绩'),
+    ('查询统计', '多条件查询学生、教师、课程、成绩'),
+    ('成绩报表', '成绩登记表与分数段统计报表')
+  ],
+  'teacher': [
+    ('我的课程', '查看我担任的课程'),
+    ('成绩录入', '为我的课程录入平时与考试成绩'),
+    ('成绩查询', '查看课程成绩与统计')
+  ],
+  'student': [
+    ('我的选课', '查看与办理选课'),
+    ('我的成绩', '查看各科成绩')
+  ]
+}[session.role] %}
+
+<div class="row g-3">
+  {% for title, desc in cards %}
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title">{{ title }}</h6>
+        <p class="card-text text-muted small mb-2">{{ desc }}</p>
+        <span class="badge text-bg-secondary">待实现</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

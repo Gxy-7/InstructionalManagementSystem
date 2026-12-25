@@ -1,0 +1,45 @@
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+  background: #f5f7fa;
+}
+
+/* 登录页 */
+.login-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background:
+    url('/static/gdut.jpg') center / cover no-repeat;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  border: 0;
+  border-radius: .75rem;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+/* 主布局 */
+.sidebar {
+  min-height: calc(100vh - 56px);
+  background: #fff;
+  border-right: 1px solid #e5e7eb;
+}
+.sidebar .nav-link {
+  color: #374151;
+  border-radius: .375rem;
+  margin: 2px 8px;
+  padding: .5rem .75rem;
+}
+.sidebar .nav-link:hover { background: #eef2ff; color: #1d4ed8; }
+.sidebar .nav-link.active { background: #1d4ed8; color: #fff; }
+.sidebar .nav-link.disabled { color: #9ca3af; }
+
+/* 打印报表时隐藏导航 */
+@media print {
+  .topbar, .sidebar, .no-print, .alert { display: none !important; }
+  .col-md-10 { flex: 0 0 100%; max-width: 100%; }
+}
