@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">学生历史（转学/毕业归档）</h5>
+</div>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="kw" value="{{ kw }}" class="form-control form-control-sm" placeholder="学号 / 姓名">
+  </div>
+  <div class="col-auto">
+    <select name="leave_type" class="form-select form-select-sm">
+      <option value="">全部异动类型</option>
+      <option value="转出" {{ 'selected' if leave_type == '转出' else '' }}>转出</option>
+      <option value="毕业" {{ 'selected' if leave_type == '毕业' else '' }}>毕业</option>
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('student.student_history') }}">重置</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>性别</th><th>出生日期</th>
+          <th class="text-end">入学成绩</th><th>原所在系</th>
+          <th>异动类型</th><th>异动日期</th><th>归档时间</th><th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in rows %}
+        <tr>
+          <td>{{ h.student_no }}</td>
+          <td>{{ h.s_name }}</td>
+          <td>{{ h.sex }}</td>
+          <td>{{ h.birth_date or '' }}</td>
+          <td class="text-end">{{ h.entrance_score if h.entrance_score is not none else '' }}</td>
+          <td>{{ h.dept_name or h.dept_no }}</td>
+          <td>
+            {% if h.leave_type == '毕业' %}
+              <span class="badge text-bg-success">毕业</span>
+            {% else %}
+              <span class="badge text-bg-warning">转出</span>
+            {% endif %}
+          </td>
+          <td>{{ h.leave_date }}</td>
+          <td>{{ h.archive_time }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary"
+               href="{{ url_for('student.student_history_detail', student_no=h.student_no) }}">
+              成绩归档({{ h.grade_count }})
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10" class="text-center text-muted py-4">暂无历史记录，在“学生管理”里办理转出或毕业后会出现在这里</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ rows|length }} 条记录</p>
+{% endblock %}

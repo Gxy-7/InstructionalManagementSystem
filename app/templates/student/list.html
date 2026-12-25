@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">学生管理</h5>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('student.student_add') }}">+ 新生录入</a>
+</div>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="kw" value="{{ kw }}" class="form-control form-control-sm" placeholder="学号 / 姓名">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">全部系</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('student.student_list') }}">重置</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>性别</th><th>出生日期</th>
+          <th class="text-end">入学成绩</th><th>所在系</th><th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.student_no }}</td>
+          <td>{{ s.s_name }}</td>
+          <td>{{ s.sex }}</td>
+          <td>{{ s.birth_date or '' }}</td>
+          <td class="text-end">{{ s.entrance_score if s.entrance_score is not none else '' }}</td>
+          <td>{{ s.dept_name }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('student.student_edit', student_no=s.student_no) }}">修改</a>
+            <form class="d-inline" method="post"
+                  action="{{ url_for('student.student_leave', student_no=s.student_no) }}"
+                  onsubmit="return confirm('确定为学生 {{ s.student_no }} {{ s.s_name }} 办理转出？档案和成绩将转入历史库。');">
+              <input type="hidden" name="leave_type" value="转出">
+              <button class="btn btn-sm btn-outline-warning">转出</button>
+            </form>
+            <form class="d-inline" method="post"
+                  action="{{ url_for('student.student_leave', student_no=s.student_no) }}"
+                  onsubmit="return confirm('确定为学生 {{ s.student_no }} {{ s.s_name }} 办理毕业？档案和成绩将转入历史库。');">
+              <input type="hidden" name="leave_type" value="毕业">
+              <button class="btn btn-sm btn-outline-secondary">毕业</button>
+            </form>
+            <form class="d-inline" method="post"
+                  action="{{ url_for('student.student_delete', student_no=s.student_no) }}"
+                  onsubmit="return confirm('确定删除学生 {{ s.student_no }}？');">
+              <button class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">没有符合条件的学生</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ students|length }} 条记录</p>
+{% endblock %}

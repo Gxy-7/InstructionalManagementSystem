@@ -38,6 +38,25 @@ body {
 .sidebar .nav-link.active { background: #1d4ed8; color: #fff; }
 .sidebar .nav-link.disabled { color: #9ca3af; }
 
+/* 提示条：紧凑布局，关闭按钮垂直居中且不臃肿 */
+.alert {
+  display: flex;
+  align-items: center;
+  padding: .5rem 1rem;
+  margin-bottom: .75rem;
+}
+.alert.alert-dismissible {
+  padding-right: .5rem;
+}
+.alert .btn-close {
+  position: static;
+  margin-left: auto;
+  padding: .25rem;
+  font-size: .75rem;
+  background-size: .75em auto;
+  flex-shrink: 0;
+}
+
 /* 打印报表时隐藏导航 */
 @media print {
   .topbar, .sidebar, .no-print, .alert { display: none !important; }

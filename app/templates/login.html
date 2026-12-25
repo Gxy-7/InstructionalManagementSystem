@@ -16,7 +16,10 @@
 
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% for cat, msg in messages %}
-          <div class="alert alert-{{ cat }} py-2">{{ msg }}</div>
+          <div class="alert alert-{{ cat }} alert-dismissible fade show py-2" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="关闭"></button>
+          </div>
         {% endfor %}
       {% endwith %}
 
@@ -34,5 +37,16 @@
     </div>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // 提示条 3 秒后自动消失
+  if (window.bootstrap) {
+    document.querySelectorAll('.alert-dismissible').forEach(function (el) {
+      setTimeout(function () {
+        bootstrap.Alert.getOrCreateInstance(el).close();
+      }, 3000);
+    });
+  }
+</script>
 </body>
 </html>

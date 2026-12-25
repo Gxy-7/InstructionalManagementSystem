@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">{{ '修改学生信息' if is_edit else '新生录入' }}</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('student.student_list') }}">返回列表</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">学号 <span class="text-danger">*</span></label>
+        <input name="student_no" class="form-control"
+               value="{{ student.student_no if student else '' }}"
+               {{ 'readonly' if is_edit else '' }} required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">姓名 <span class="text-danger">*</span></label>
+        <input name="s_name" class="form-control"
+               value="{{ student.s_name if student else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">性别 <span class="text-danger">*</span></label>
+        <select name="sex" class="form-select" required>
+          <option value="">请选择</option>
+          <option value="男" {{ 'selected' if student and student.sex == '男' else '' }}>男</option>
+          <option value="女" {{ 'selected' if student and student.sex == '女' else '' }}>女</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">出生日期</label>
+        <input type="date" name="birth_date" class="form-control"
+               value="{{ student.birth_date if student and student.birth_date else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">入学成绩</label>
+        <input type="number" step="0.01" min="0" max="750" name="entrance_score"
+               class="form-control"
+               value="{{ student.entrance_score if student and student.entrance_score is not none else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">所在系 <span class="text-danger">*</span></label>
+        <select name="dept_no" class="form-select" required>
+          <option value="">请选择</option>
+          {% for d in depts %}
+            <option value="{{ d.dept_no }}"
+              {{ 'selected' if student and student.dept_no == d.dept_no else '' }}>
+              {{ d.dept_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">{{ '保存修改' if is_edit else '确认录入' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('student.student_list') }}">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

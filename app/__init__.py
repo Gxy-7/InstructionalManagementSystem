@@ -10,6 +10,8 @@ def create_app():
 
     from .auth import bp as auth_bp, login_required
     app.register_blueprint(auth_bp)
+    from .student import bp as student_bp
+    app.register_blueprint(student_bp)
 
     @app.route('/')
     @login_required()
