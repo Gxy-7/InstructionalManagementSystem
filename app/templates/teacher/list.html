@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">教职工管理</h5>
+  <a class="btn btn-primary btn-sm" href="{{ url_for('teacher.teacher_add') }}">+ 新增教职工</a>
+</div>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="kw" value="{{ kw }}" class="form-control form-control-sm" placeholder="职工号 / 姓名">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">全部系</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('teacher.teacher_list') }}">重置</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>职工号</th><th>姓名</th><th>性别</th><th>出生年月</th>
+          <th>所在系</th><th>职称</th><th>专业及教学方向</th>
+          <th class="text-end">任课数</th><th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in teachers %}
+        <tr>
+          <td>{{ t.teacher_no }}</td>
+          <td>{{ t.t_name }}</td>
+          <td>{{ t.sex }}</td>
+          <td>{{ t.birth_date or '' }}</td>
+          <td>{{ t.dept_name }}</td>
+          <td>{{ t.title or '' }}</td>
+          <td>{{ t.major or '' }}</td>
+          <td class="text-end">{{ t.course_count }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('teacher.teacher_edit', teacher_no=t.teacher_no) }}">修改</a>
+            <form class="d-inline" method="post"
+                  action="{{ url_for('teacher.teacher_delete', teacher_no=t.teacher_no) }}"
+                  onsubmit="return confirm('确定删除教职工 {{ t.teacher_no }} {{ t.t_name }}？');">
+              <button class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" class="text-center text-muted py-4">没有符合条件的教职工</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ teachers|length }} 条记录</p>
+{% endblock %}

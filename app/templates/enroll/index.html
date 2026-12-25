@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">选课记录</h5>
+  <div>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('enroll.enroll_student') }}">单个学生选课</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('enroll.enroll_batch') }}">批量选课</a>
+  </div>
+</div>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="kw" value="{{ kw }}" class="form-control form-control-sm" placeholder="学号 / 学生姓名">
+  </div>
+  <div class="col-auto">
+    <input name="course_kw" value="{{ course_kw }}" class="form-control form-control-sm" placeholder="课程号 / 课程名称">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">全部系</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('enroll.enroll_list') }}">重置</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>所在系</th>
+          <th>课程号</th><th>课程名称</th><th class="text-end">学分</th><th>任课教师</th>
+          <th class="text-end">平时</th><th class="text-end">考试</th><th class="text-end">总评</th>
+          <th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.student_no }}</td>
+          <td>{{ r.s_name }}</td>
+          <td>{{ r.student_dept_name }}</td>
+          <td>{{ r.course_no }}</td>
+          <td>{{ r.course_name }}</td>
+          <td class="text-end">{{ r.credits }}</td>
+          <td>{{ r.t_name }}</td>
+          <td class="text-end">{{ r.regular_score if r.regular_score is not none else '' }}</td>
+          <td class="text-end">{{ r.exam_score if r.exam_score is not none else '' }}</td>
+          <td class="text-end">{{ r.total_score if r.total_score is not none else '' }}</td>
+          <td class="text-end">
+            <form class="d-inline" method="post"
+                  action="{{ url_for('enroll.enroll_drop', student_no=r.student_no, course_no=r.course_no) }}"
+                  onsubmit="return confirm('确定退选 {{ r.s_name }} 的《{{ r.course_name }}》？该课程已有成绩也会一并删除。');">
+              <button class="btn btn-sm btn-outline-danger">退课</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="11" class="text-center text-muted py-4">没有符合条件的选课记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ rows|length }} 条选课记录</p>
+{% endblock %}

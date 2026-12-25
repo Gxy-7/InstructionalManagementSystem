@@ -35,11 +35,26 @@
             <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('student.student_history') else '' }}"
             href="{{ url_for('student.student_history') }}">学生历史</a>
           </li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">教职工管理</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">系管理</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">课程管理</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">选课管理</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩管理</a></li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('teacher.') else '' }}"
+               href="{{ url_for('teacher.teacher_list') }}">教职工管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('dept.') else '' }}"
+               href="{{ url_for('dept.dept_list') }}">系管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('course.') else '' }}"
+               href="{{ url_for('course.course_list') }}">课程管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('enroll.') else '' }}"
+               href="{{ url_for('enroll.enroll_list') }}">选课管理</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('grade.') else '' }}"
+               href="{{ url_for('grade.grade_list') }}">成绩管理</a>
+          </li>
           <li class="nav-item"><a class="nav-link disabled" href="#">成绩查询</a></li>
           <li class="nav-item"><a class="nav-link disabled" href="#">成绩登记表</a></li>
           <li class="nav-item"><a class="nav-link disabled" href="#">成绩报表</a></li>

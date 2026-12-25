@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">{{ '修改系信息' if is_edit else '新增系' }}</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('dept.dept_list') }}">返回列表</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">系号 <span class="text-danger">*</span></label>
+        <input name="dept_no" class="form-control" maxlength="2" placeholder="如 07"
+               value="{{ dept.dept_no if dept else '' }}"
+               {{ 'readonly' if is_edit else '' }} required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">系名称 <span class="text-danger">*</span></label>
+        <input name="dept_name" class="form-control" maxlength="50"
+               value="{{ dept.dept_name if dept else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">系简介</label>
+        <input name="dept_desc" class="form-control" maxlength="200"
+               value="{{ dept.dept_desc if dept and dept.dept_desc else '' }}">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">{{ '保存修改' if is_edit else '确认新增' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('dept.dept_list') }}">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

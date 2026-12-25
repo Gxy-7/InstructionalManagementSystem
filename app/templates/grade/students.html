@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">成绩录入 — 选择学生</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('grade.grade_list') }}">按课程录入</a>
+</div>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="kw" value="{{ kw }}" class="form-control form-control-sm" placeholder="学号 / 姓名">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">全部系</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('grade.grade_student') }}">重置</a>
+  </div>
+</form>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>所在系</th>
+          <th class="text-end">选课数</th><th class="text-end">已录总评</th>
+          <th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.student_no }}</td>
+          <td>{{ s.s_name }}</td>
+          <td>{{ s.dept_name }}</td>
+          <td class="text-end">{{ s.course_count }}</td>
+          <td class="text-end">{{ s.graded_count }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary"
+               href="{{ url_for('grade.grade_student', student_no=s.student_no) }}">录入 / 修改成绩</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-4">没有符合条件的学生</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ students|length }} 名学生</p>
+{% endblock %}

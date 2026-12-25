@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">{{ '修改课程信息' if is_edit else '新增课程' }}</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('course.course_list') }}">返回列表</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">课程号 <span class="text-danger">*</span></label>
+        <input name="course_no" class="form-control" maxlength="8" placeholder="如 C021"
+               value="{{ course.course_no if course else '' }}"
+               {{ 'readonly' if is_edit else '' }} required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label">课程名称 <span class="text-danger">*</span></label>
+        <input name="course_name" class="form-control" maxlength="50"
+               value="{{ course.course_name if course else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">任课教师 <span class="text-danger">*</span></label>
+        <select name="teacher_no" class="form-select" required>
+          <option value="">请选择</option>
+          {% for t in teachers %}
+            <option value="{{ t.teacher_no }}"
+              {{ 'selected' if course and course.teacher_no == t.teacher_no else '' }}>
+              {{ t.t_name }}（{{ t.teacher_no }} · {{ t.dept_name }}）
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">学时 <span class="text-danger">*</span></label>
+        <input type="number" name="hours" class="form-control" min="1" max="200"
+               value="{{ course.hours if course and course.hours is not none else '' }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">学分 <span class="text-danger">*</span></label>
+        <input type="number" name="credits" class="form-control" min="1" max="6"
+               value="{{ course.credits if course and course.credits is not none else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">上课时间 <span class="text-danger">*</span></label>
+        <input name="class_time" class="form-control" maxlength="50" placeholder="如 周一 1-2节"
+               value="{{ course.class_time if course else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">上课地点 <span class="text-danger">*</span></label>
+        <input name="classroom" class="form-control" maxlength="50"
+               value="{{ course.classroom if course else '' }}" required>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">考试时间</label>
+        <input type="datetime-local" name="exam_time" class="form-control"
+               value="{{ (course.exam_time if course.exam_time is string else course.exam_time.strftime('%Y-%m-%dT%H:%M')) if course and course.exam_time else '' }}">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">{{ '保存修改' if is_edit else '确认新增' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('course.course_list') }}">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

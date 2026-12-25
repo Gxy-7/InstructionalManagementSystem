@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">成绩录入 — {{ course.course_name }}（{{ course.course_no }}）</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('grade.grade_list') }}">返回课程列表</a>
+</div>
+
+<div class="alert alert-info py-2">
+  任课教师：{{ course.t_name }} ｜ 学分：{{ course.credits }} ｜ 选课人数：{{ rows|length }}
+  ｜ 总评 = 平时 × 30% + 考试 × 70%（两项都录入才计算，留空表示未录）
+</div>
+
+<form method="post">
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>学号</th><th>姓名</th><th>性别</th>
+            <th style="width:130px">平时成绩</th>
+            <th style="width:130px">考试成绩</th>
+            <th class="text-end">总评成绩</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in rows %}
+          <tr>
+            <td>{{ s.student_no }}<input type="hidden" name="student_no" value="{{ s.student_no }}"></td>
+            <td>{{ s.s_name }}</td>
+            <td>{{ s.sex }}</td>
+            <td>
+              <input type="number" step="0.1" min="0" max="100" name="regular_score"
+                     class="form-control form-control-sm"
+                     value="{{ submitted[s.student_no][0] if s.student_no in submitted else (s.regular_score if s.regular_score is not none else '') }}">
+            </td>
+            <td>
+              <input type="number" step="0.1" min="0" max="100" name="exam_score"
+                     class="form-control form-control-sm"
+                     value="{{ submitted[s.student_no][1] if s.student_no in submitted else (s.exam_score if s.exam_score is not none else '') }}">
+            </td>
+            <td class="text-end">{{ s.total_score if s.total_score is not none else '' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">该课程还没有学生选课</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <button class="btn btn-primary mt-2" {{ 'disabled' if not rows else '' }}>保存成绩</button>
+  <a class="btn btn-outline-secondary mt-2" href="{{ url_for('grade.grade_list') }}">取消</a>
+</form>
+{% endblock %}

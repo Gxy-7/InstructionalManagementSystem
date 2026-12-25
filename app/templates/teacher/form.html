@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">{{ '修改教职工信息' if is_edit else '新增教职工' }}</h5>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('teacher.teacher_list') }}">返回列表</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" class="row g-3">
+      <div class="col-md-3">
+        <label class="form-label">职工号 <span class="text-danger">*</span></label>
+        <input name="teacher_no" class="form-control" maxlength="8" placeholder="如 T011"
+               value="{{ teacher.teacher_no if teacher else '' }}"
+               {{ 'readonly' if is_edit else '' }} required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">姓名 <span class="text-danger">*</span></label>
+        <input name="t_name" class="form-control"
+               value="{{ teacher.t_name if teacher else '' }}" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">性别 <span class="text-danger">*</span></label>
+        <select name="sex" class="form-select" required>
+          <option value="">请选择</option>
+          <option value="男" {{ 'selected' if teacher and teacher.sex == '男' else '' }}>男</option>
+          <option value="女" {{ 'selected' if teacher and teacher.sex == '女' else '' }}>女</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">出生年月</label>
+        <input type="date" name="birth_date" class="form-control"
+               value="{{ teacher.birth_date if teacher and teacher.birth_date else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">所在系 <span class="text-danger">*</span></label>
+        <select name="dept_no" class="form-select" required>
+          <option value="">请选择</option>
+          {% for d in depts %}
+            <option value="{{ d.dept_no }}"
+              {{ 'selected' if teacher and teacher.dept_no == d.dept_no else '' }}>
+              {{ d.dept_name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">职称</label>
+        <input name="title" class="form-control" maxlength="20" placeholder="教授 / 副教授 / 讲师"
+               value="{{ teacher.title if teacher and teacher.title else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">专业及教学方向</label>
+        <input name="major" class="form-control" maxlength="50"
+               value="{{ teacher.major if teacher and teacher.major else '' }}">
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">{{ '保存修改' if is_edit else '确认新增' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('teacher.teacher_list') }}">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

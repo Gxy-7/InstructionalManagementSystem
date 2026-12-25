@@ -12,6 +12,16 @@ def create_app():
     app.register_blueprint(auth_bp)
     from .student import bp as student_bp
     app.register_blueprint(student_bp)
+    from .dept import bp as dept_bp
+    app.register_blueprint(dept_bp)
+    from .teacher import bp as teacher_bp
+    app.register_blueprint(teacher_bp)
+    from .course import bp as course_bp
+    app.register_blueprint(course_bp)
+    from .enroll import bp as enroll_bp
+    app.register_blueprint(enroll_bp)
+    from .grade import bp as grade_bp
+    app.register_blueprint(grade_bp)
 
     @app.route('/')
     @login_required()
