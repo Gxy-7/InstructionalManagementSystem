@@ -4,36 +4,36 @@
 
 {% set cards = {
   'admin': [
-    ('学生管理', '新生录入、信息修改、转学/毕业归档'),
-    ('教职工管理', '教师信息的增删改查'),
-    ('系管理', '院系信息维护'),
-    ('课程管理', '课程信息维护'),
-    ('选课管理', '单个/批量选课与退课'),
-    ('成绩管理', '按课程、按学生录入成绩'),
-    ('查询统计', '多条件查询学生、教师、课程、成绩'),
-    ('成绩报表', '成绩登记表与分数段统计报表')
+    ('学生管理', '新生录入、信息修改、转学/毕业归档', 'student.student_list'),
+    ('教职工管理', '教师信息的增删改查', 'teacher.teacher_list'),
+    ('系管理', '院系信息维护', 'dept.dept_list'),
+    ('课程管理', '课程信息维护', 'course.course_list'),
+    ('选课管理', '单个/批量选课与退课', 'enroll.enroll_list'),
+    ('成绩管理', '按课程、按学生录入成绩', 'grade.grade_list'),
+    ('成绩查询', '按条件查询成绩，按课程分组排序', 'query.grade_query'),
+    ('成绩登记表', '成绩栏留空的登记表，可打印', 'report.grade_sheet'),
+    ('成绩报表', '成绩 + 分数段人数与比例报表', 'report.grade_report')
   ],
   'teacher': [
-    ('我的课程', '查看我担任的课程'),
-    ('成绩录入', '为我的课程录入平时与考试成绩'),
-    ('成绩查询', '查看课程成绩与统计')
+    ('我的课程', '查看我的课程与选课人数', 'portal.teacher_courses'),
+    ('成绩录入', '为我的课程录入/修改成绩', 'portal.teacher_grades_index'),
+    ('成绩查询', '查看我的课程成绩分数段统计', 'portal.teacher_report')
   ],
   'student': [
-    ('我的选课', '查看与办理选课'),
-    ('我的成绩', '查看各科成绩')
+    ('我的选课', '查看已选课程，办理选课与退课', 'portal.student_enrollments'),
+    ('我的成绩', '查看各科成绩与已获学分', 'portal.student_grades')
   ]
 }[session.role] %}
 
 <div class="row g-3">
-  {% for title, desc in cards %}
+  {% for title, desc, ep in cards %}
   <div class="col-sm-6 col-lg-3">
-    <div class="card h-100 shadow-sm">
+    <a class="card h-100 shadow-sm text-decoration-none text-reset" href="{{ url_for(ep) }}">
       <div class="card-body">
         <h6 class="card-title">{{ title }}</h6>
-        <p class="card-text text-muted small mb-2">{{ desc }}</p>
-        <span class="badge text-bg-secondary">待实现</span>
+        <p class="card-text text-muted small mb-0">{{ desc }}</p>
       </div>
-    </div>
+    </a>
   </div>
   {% endfor %}
 </div>

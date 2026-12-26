@@ -26,6 +26,8 @@ def create_app():
     app.register_blueprint(query_bp)
     from .report import bp as report_bp
     app.register_blueprint(report_bp)
+    from .portal import bp as portal_bp
+    app.register_blueprint(portal_bp)
 
     @app.route('/')
     @login_required()

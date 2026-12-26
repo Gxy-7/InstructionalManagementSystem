@@ -68,12 +68,27 @@
                href="{{ url_for('report.grade_report') }}">成绩报表</a>
           </li>
         {% elif session.role == 'teacher' %}
-          <li class="nav-item"><a class="nav-link disabled" href="#">我的课程</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩录入</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩查询</a></li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'portal.teacher_courses' else '' }}"
+               href="{{ url_for('portal.teacher_courses') }}">我的课程</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint in ['portal.teacher_grades_index', 'portal.teacher_grades'] else '' }}"
+               href="{{ url_for('portal.teacher_grades_index') }}">成绩录入</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'portal.teacher_report' else '' }}"
+               href="{{ url_for('portal.teacher_report') }}">成绩查询</a>
+          </li>
         {% else %}
-          <li class="nav-item"><a class="nav-link disabled" href="#">我的选课</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">我的成绩</a></li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'portal.student_enrollments' else '' }}"
+               href="{{ url_for('portal.student_enrollments') }}">我的选课</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'portal.student_grades' else '' }}"
+               href="{{ url_for('portal.student_grades') }}">我的成绩</a>
+          </li>
         {% endif %}
       </ul>
     </aside>

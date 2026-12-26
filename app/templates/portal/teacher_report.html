@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h5 class="mb-3">成绩查询（我的课程）</h5>
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 text-center">
+      <thead class="table-light">
+        <tr>
+          <th>课程号</th><th>课程名称</th>
+          <th class="text-end">选课人数</th><th class="text-end">已录总评</th>
+          <th>90分以上</th><th>80-89</th><th>70-79</th><th>60-69</th><th>不及格</th>
+          <th class="text-end">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in rows %}
+        <tr>
+          <td>{{ c.course_no }}</td>
+          <td class="text-start">{{ c.course_name }}</td>
+          <td class="text-end">{{ c.total_cnt }}</td>
+          <td class="text-end">{{ c.graded_count if c.graded_count is not none else 0 }}</td>
+          <td>{{ c.cnt_90 if c.cnt_90 is not none else 0 }}（{{ c.pct_90 if c.pct_90 is not none else 0 }}%）</td>
+          <td>{{ c.cnt_80 if c.cnt_80 is not none else 0 }}（{{ c.pct_80 if c.pct_80 is not none else 0 }}%）</td>
+          <td>{{ c.cnt_70 if c.cnt_70 is not none else 0 }}（{{ c.pct_70 if c.pct_70 is not none else 0 }}%）</td>
+          <td>{{ c.cnt_60 if c.cnt_60 is not none else 0 }}（{{ c.pct_60 if c.pct_60 is not none else 0 }}%）</td>
+          <td>{{ c.cnt_fail if c.cnt_fail is not none else 0 }}（{{ c.pct_fail if c.pct_fail is not none else 0 }}%）</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-primary"
+               href="{{ url_for('portal.teacher_grades', course_no=c.course_no) }}">录入成绩</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="10" class="text-center text-muted py-4">您目前没有任课课程</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2">共 {{ rows|length }} 门课程 · 比例分母为已录总评人数</p>
+{% endblock %}
