@@ -22,6 +22,10 @@ def create_app():
     app.register_blueprint(enroll_bp)
     from .grade import bp as grade_bp
     app.register_blueprint(grade_bp)
+    from .query import bp as query_bp
+    app.register_blueprint(query_bp)
+    from .report import bp as report_bp
+    app.register_blueprint(report_bp)
 
     @app.route('/')
     @login_required()

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h5 class="mb-0">成绩登记表</h5>
+  <button class="btn btn-primary btn-sm" onclick="window.print()">打印</button>
+</div>
+
+<form class="row g-2 align-items-center mb-3 no-print" method="get">
+  <div class="col-auto">
+    <input name="course_kw" value="{{ course_kw }}" class="form-control form-control-sm" placeholder="课程号 / 课程名称">
+  </div>
+  <div class="col-auto">
+    <input name="t_name" value="{{ t_name }}" class="form-control form-control-sm" placeholder="教师姓名">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">全部系（按教师所在系）</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('report.grade_sheet') }}">重置</a>
+  </div>
+</form>
+
+<p class="text-muted small no-print">共 {{ blocks|length }} 门课程 · 成绩三栏留空，供打印后手写登记</p>
+
+{% for b in blocks %}
+<div class="report-block card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="text-center mb-2">成 绩 登 记 表</h5>
+    <table class="table table-sm table-borderless mb-2 report-info">
+      <tbody>
+        <tr>
+          <td>课程号：{{ b.course.course_no }}</td>
+          <td>课程名称：{{ b.course.course_name }}</td>
+          <td>任课教师：{{ b.course.t_name }}（{{ b.course.teacher_no }}）</td>
+        </tr>
+        <tr>
+          <td>学时：{{ b.course.hours }}</td>
+          <td>学分：{{ b.course.credits }}</td>
+          <td>上课时间：{{ b.course.class_time }}</td>
+        </tr>
+        <tr>
+          <td>上课地点：{{ b.course.classroom }}</td>
+          <td>考试时间：{{ b.course.exam_time.strftime('%Y-%m-%d %H:%M') if b.course.exam_time else '' }}</td>
+          <td>开课系：{{ b.course.dept_name }}</td>
+        </tr>
+        <tr>
+          <td colspan="3">选课人数：{{ b.students|length }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="table table-bordered table-sm align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>性别</th>
+          <th style="width:12%">平时成绩</th>
+          <th style="width:12%">考试成绩</th>
+          <th style="width:12%">总评成绩</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in b.students %}
+        <tr>
+          <td>{{ s.student_no }}</td>
+          <td>{{ s.s_name }}</td>
+          <td>{{ s.sex }}</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-3">该课程暂无学生选课</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card shadow-sm"><div class="card-body text-center text-muted py-4">没有符合条件的课程</div></div>
+{% endfor %}
+{% endblock %}

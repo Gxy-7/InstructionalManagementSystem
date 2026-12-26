@@ -57,8 +57,14 @@ body {
   flex-shrink: 0;
 }
 
+/* 报表：课程信息行紧凑 */
+.report-info td { padding: .15rem .5rem; }
+
 /* 打印报表时隐藏导航 */
 @media print {
   .topbar, .sidebar, .no-print, .alert { display: none !important; }
   .col-md-10 { flex: 0 0 100%; max-width: 100%; }
+  body { background: #fff; }
+  .report-block { box-shadow: none !important; break-after: page; page-break-after: always; }
+  .report-block:last-child { break-after: auto; page-break-after: auto; }
 }

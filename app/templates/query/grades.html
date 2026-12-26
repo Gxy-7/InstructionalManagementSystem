@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block content %}
+<h5 class="mb-3">成绩查询</h5>
+
+<form class="row g-2 align-items-center mb-3" method="get">
+  <div class="col-auto">
+    <input name="student_no" value="{{ student_no }}" class="form-control form-control-sm" placeholder="学号" style="width:120px">
+  </div>
+  <div class="col-auto">
+    <input name="s_name" value="{{ s_name }}" class="form-control form-control-sm" placeholder="学生姓名" style="width:110px">
+  </div>
+  <div class="col-auto">
+    <input name="course_no" value="{{ course_no }}" class="form-control form-control-sm" placeholder="课程号" style="width:100px">
+  </div>
+  <div class="col-auto">
+    <input name="course_name" value="{{ course_name }}" class="form-control form-control-sm" placeholder="课程名称" style="width:130px">
+  </div>
+  <div class="col-auto">
+    <input name="t_name" value="{{ t_name }}" class="form-control form-control-sm" placeholder="任课教师" style="width:110px">
+  </div>
+  <div class="col-auto">
+    <select name="dept_no" class="form-select form-select-sm">
+      <option value="">学生所在系</option>
+      {% for d in depts %}
+        <option value="{{ d.dept_no }}" {{ 'selected' if dept_no == d.dept_no else '' }}>{{ d.dept_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary btn-sm">查询</button>
+    <a class="btn btn-link btn-sm text-decoration-none" href="{{ url_for('query.grade_query') }}">重置</a>
+  </div>
+</form>
+
+{% set groups = rows|groupby('course_no')|list %}
+<p class="text-muted small">共 {{ rows|length }} 条成绩记录，涉及 {{ groups|length }} 门课程（每门课程内按总评从高到低）</p>
+
+{% for cno, items in groups %}
+<div class="card shadow-sm mb-3">
+  <div class="card-header py-2">
+    {{ items[0].course_name }}（{{ cno }}）
+    <span class="text-muted small">· 任课教师 {{ items[0].t_name }} · {{ items[0].credits }} 学分 · {{ items|length }} 人</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>学号</th><th>姓名</th><th>性别</th><th>系</th>
+          <th class="text-end">平时成绩</th><th class="text-end">考试成绩</th><th class="text-end">总评成绩</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in items %}
+        <tr>
+          <td>{{ r.student_no }}</td><td>{{ r.s_name }}</td><td>{{ r.sex }}</td>
+          <td>{{ r.student_dept_name }}</td>
+          <td class="text-end">{{ r.regular_score if r.regular_score is not none else '' }}</td>
+          <td class="text-end">{{ r.exam_score if r.exam_score is not none else '' }}</td>
+          <td class="text-end">{{ r.total_score if r.total_score is not none else '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="card shadow-sm"><div class="card-body text-center text-muted py-4">没有符合条件的成绩记录</div></div>
+{% endfor %}
+{% endblock %}

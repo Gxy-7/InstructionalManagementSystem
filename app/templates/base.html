@@ -55,9 +55,18 @@
             <a class="nav-link {{ 'active' if request.endpoint and request.endpoint.startswith('grade.') else '' }}"
                href="{{ url_for('grade.grade_list') }}">成绩管理</a>
           </li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩查询</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩登记表</a></li>
-          <li class="nav-item"><a class="nav-link disabled" href="#">成绩报表</a></li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'query.grade_query' else '' }}"
+               href="{{ url_for('query.grade_query') }}">成绩查询</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'report.grade_sheet' else '' }}"
+               href="{{ url_for('report.grade_sheet') }}">成绩登记表</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {{ 'active' if request.endpoint == 'report.grade_report' else '' }}"
+               href="{{ url_for('report.grade_report') }}">成绩报表</a>
+          </li>
         {% elif session.role == 'teacher' %}
           <li class="nav-item"><a class="nav-link disabled" href="#">我的课程</a></li>
           <li class="nav-item"><a class="nav-link disabled" href="#">成绩录入</a></li>
